@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotionMuscle · 台架波形</title>
+<style>
+body{background:#f2f6f0;color:#152d2b;font:16px system-ui,sans-serif;margin:0 auto;max-width:900px;padding:24px}
+canvas{width:100%;height:300px;background:white;border:1px solid #d1ded6;border-radius:10px}
+p{color:#516961}
+</style>
+<h1>台架实时波形</h1>
+<p id="status" role="status">等待设备采样</p>
+<canvas role="img" aria-label="最近半秒原始 ADC 波形"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const statusLabel = document.querySelector("#status");
+function draw(data) {
+  const bounds = canvas.getBoundingClientRect(), scale = window.devicePixelRatio || 1;
+  canvas.width = bounds.width * scale; canvas.height = bounds.height * scale;
+  const context = canvas.getContext("2d");
+  context.scale(scale, scale);
+  if (data.samples.length < 2) return;
+  const first = data.samples[0][0], last = data.samples.at(-1)[0];
+  const values = data.samples.map(p => p[1]);
+  const min = Math.max(0, Math.min(...values) - 3), max = Math.min(4095, Math.max(...values) + 3);
+  context.beginPath();
+  let previous = null;
+  for (const [tick, raw] of data.samples) {
+    const x = 45 + (bounds.width - 57) * (tick - first) / (last - first);
+    const y = 20 + (bounds.height - 40) * (max - raw) / (max - min);
+    if (previous === null || tick - previous > 600) context.moveTo(x, y);
+    else context.lineTo(x, y);
+    previous = tick;
+  }
+  context.strokeStyle = "#006f60"; context.stroke();
+  context.fillStyle = "#516961"; context.font = "12px system-ui";
+  context.fillText(max, 8, 22); context.fillText(min, 8, bounds.height - 19);
+  const type = {device_synthetic:"设备合成", bench_adc:"离体台架 ADC", software_synthetic:"软件合成"};
+  statusLabel.textContent = (type[data.source] || "台架") + " · " + ((last - first) / 1000).toFixed(0) + " ms · 纵轴为 ADC 码";
+}
+async function update() {
+  try {
+    const response = await fetch("/waveform", {cache:"no-store"});
+    if (!response.ok) throw new Error("Preview unavailable");
+    draw(await response.json());
+  } catch {
+    statusLabel.textContent = "采集已结束或本地预览已断开";
+  }
+  setTimeout(update, 125);
+}
+update();
+</script>
+</html>

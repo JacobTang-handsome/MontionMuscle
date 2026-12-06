@@ -1,0 +1,155 @@
+{
+  "source": "software_synthetic",
+  "notch_hz": 50,
+  "quality": {
+    "recorded_samples": 71840,
+    "missing_samples_within_capture": 160,
+    "timing_irregular_intervals": 0,
+    "rail_samples": 400,
+    "flatline_samples": 400,
+    "possible_motion_samples": 1391,
+    "valid_rms_samples": 69149
+  },
+  "events": [
+    {
+      "start_s": 1.0,
+      "end_s": 3.0,
+      "kind": "rest",
+      "label": "静息",
+      "valid_fraction": 1,
+      "median_rms_adc": 2.1258513749035517,
+      "percent_reference": 4.020685648258047,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 4.0,
+      "end_s": 7.0,
+      "kind": "reference",
+      "label": "同次参考动作",
+      "valid_fraction": 1,
+      "median_rms_adc": 52.87285704179764,
+      "percent_reference": 100.0,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 9.0,
+      "end_s": 19.0,
+      "kind": "set",
+      "label": "第 1 组",
+      "valid_fraction": 0.942,
+      "median_rms_adc": 46.54879100234669,
+      "percent_reference": 88.03910665457028,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 9.15,
+      "end_s": 10.6,
+      "kind": "rep",
+      "label": "第 1 组第 1 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.684556195759,
+      "percent_reference": 112.88316829290405,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 11.15,
+      "end_s": 12.6,
+      "kind": "rep",
+      "label": "第 1 组第 2 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.789738724927574,
+      "percent_reference": 113.08210312459931,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 13.15,
+      "end_s": 14.6,
+      "kind": "rep",
+      "label": "第 1 组第 3 次",
+      "valid_fraction": 0.9393103448275862,
+      "median_rms_adc": 61.479603672060605,
+      "percent_reference": 116.27819473318618,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 15.15,
+      "end_s": 16.6,
+      "kind": "rep",
+      "label": "第 1 组第 4 次",
+      "valid_fraction": 0.7586206896551724,
+      "median_rms_adc": null,
+      "percent_reference": null,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 17.15,
+      "end_s": 18.6,
+      "kind": "rep",
+      "label": "第 1 组第 5 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.57677305154074,
+      "percent_reference": 112.67931484096546,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 24.0,
+      "end_s": 34.0,
+      "kind": "set",
+      "label": "第 2 组",
+      "valid_fraction": 1,
+      "median_rms_adc": 47.27646436490649,
+      "percent_reference": 89.41537683037059,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 24.15,
+      "end_s": 25.6,
+      "kind": "rep",
+      "label": "第 2 组第 1 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.78223432759282,
+      "percent_reference": 113.06790983572743,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 26.15,
+      "end_s": 27.6,
+      "kind": "rep",
+      "label": "第 2 组第 2 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.764160308628774,
+      "percent_reference": 113.03372590851927,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 28.15,
+      "end_s": 29.6,
+      "kind": "rep",
+      "label": "第 2 组第 3 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.83257094825572,
+      "percent_reference": 113.16311297677032,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 30.15,
+      "end_s": 31.6,
+      "kind": "rep",
+      "label": "第 2 组第 4 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.7048716105017,
+      "percent_reference": 112.92159143831236,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 32.15,
+      "end_s": 33.6,
+      "kind": "rep",
+      "label": "第 2 组第 5 次",
+      "valid_fraction": 1,
+      "median_rms_adc": 59.85250395258699,
+      "percent_reference": 113.20081285804497,
+      "median_frequency_hz": null
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotionMuscle · 训练记录</title>
+<style>
+:root {color-scheme:light; --ink:#152d2b; --muted:#516961; --line:#d1ded6; --accent:#006f60}
+* {box-sizing:border-box}
+body {margin:0; background:#f2f6f0; color:var(--ink); font:16px/1.55 system-ui,sans-serif}
+main {max-width:1060px; margin:auto; padding:clamp(18px,4vw,48px)}
+h1 {font-size:clamp(29px,6vw,48px); margin:0; letter-spacing:-.035em}
+h2 {font-size:20px; margin:0 0 14px}
+header p {margin:4px 0 25px; color:var(--muted)}
+section {background:#fff; border:1px solid var(--line); border-radius:16px; margin:14px 0; padding:clamp(13px,3vw,26px)}
+.controls {display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+select {max-width:100%; font:inherit; padding:5px 9px; border:1px solid var(--line); border-radius:6px; color:inherit; background:white}
+canvas {display:block; width:100%; height:170px; margin-top:8px}
+dl {display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px 16px; margin:0}
+dt, small {color:var(--muted)}
+dd {font-size:23px; font-weight:650; margin:0}
+.scroll {overflow:auto}
+table {width:100%; border-collapse:collapse; min-width:470px; text-align:left; font-variant-numeric:tabular-nums}
+th,td {border-bottom:1px solid var(--line); padding:8px 10px 8px 0}
+</style>
+</head>
+<body><main>
+<header><h1>MotionMuscle</h1><p id="source"></p></header>
+<section><h2>活动曲线</h2><div class="controls"><label for="event">查看片段</label><select id="event"><option value="">整段记录</option></select></div>
+<canvas id="raw" role="img" aria-label="原始采样范围"></canvas><canvas id="rms" role="img" aria-label="肌电活动 RMS 时间序列"></canvas>
+<small>RMS 为肌电活动幅值。灰色表示该时间桶有无效样本或缺采样，曲线空白处无可用值。</small></section>
+<section><h2>信号质量</h2><dl id="quality"></dl></section>
+<section><h2>动作与抓握片段</h2><div class="scroll"><table>
+<thead><tr><th>片段</th><th>时间 (s)</th><th>有效覆盖</th><th>RMS 中位数 (ADC)</th><th>参考动作 %</th><th>中值频率 (Hz)</th></tr></thead>
+<tbody id="segments"></tbody></table></div></section>
+</main><script>
+"use strict";
+const session = /* SESSION_DATA */ null;
+const labels = {recorded_samples:"已记录样本", missing_samples_within_capture:"记录内缺样",
+ timing_irregular_intervals:"异常采样间隔", rail_samples:"ADC 触顶样本", flatline_samples:"平坦样本",
+ possible_motion_samples:"疑似动作干扰样本", valid_rms_samples:"有效 RMS 样本"};
+const sources = {software_synthetic:"软件合成信号", device_synthetic:"设备合成信号", bench_adc:"台架 ADC",
+ unlabeled:"来源未标记"};
+document.querySelector("#source").textContent = (sources[session.source] || session.source) + " · 2,000 Hz · 单节点";
+const selector = document.querySelector("#event");
+for (const [key, value] of Object.entries(session.quality)) {
+  const pair = document.createElement("div");
+  for (const [tag, content] of [["dt", labels[key] || key], ["dd", value.toLocaleString()]]) {
+    const element = document.createElement(tag); element.textContent = content; pair.append(element);
+  }
+  document.querySelector("#quality").append(pair);
+}
+const fmt = value => value === null ? "—" : value.toFixed(1);
+session.events.forEach((row, index) => {
+  selector.add(new Option(row.label, index));
+  const tr = document.createElement("tr");
+  for (const value of [row.label, row.start_s + "–" + row.end_s,
+    fmt(row.valid_fraction * 100) + "%", fmt(row.median_rms_adc),
+    fmt(row.percent_reference), fmt(row.median_frequency_hz)]) {
+    const td = document.createElement("td"); td.textContent = value; tr.append(td);
+  }
+  document.querySelector("#segments").append(tr);
+});
+function plot(id, from, to, raw) {
+  const canvas = document.querySelector(id);
+  const {width, height} = canvas.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  const selected = session.points.filter(p => p[0] >= from && p[0] <= to);
+  const plotLeft = 52, plotRight = width - 12, top = 25, bottom = height - 25;
+  const x = t => plotLeft + (t - from) * (plotRight - plotLeft) / (to - from);
+  const low = raw && selected.length ? Math.min(...selected.map(p => p[1])) - 2 : 0;
+  const high = Math.max(low + 1, ...selected.map(p => raw ? p[2] + 2 : (p[3] ?? 0) * 1.05));
+  const y = value => bottom - (value - low) * (bottom - top) / (high - low);
+  ctx.font = "12px system-ui, sans-serif";
+  ctx.fillStyle = "#516961";
+  ctx.fillText(raw ? "原始 ADC" : "RMS（ADC）", 0, 13);
+  ctx.fillText(high.toFixed(0), 0, top + 4);
+  ctx.fillText(low.toFixed(0), 0, bottom + 4);
+  ctx.fillText(from.toFixed(2) + " s", plotLeft, height - 5);
+  const endLabel = to.toFixed(2) + " s";
+  ctx.fillText(endLabel, plotRight - ctx.measureText(endLabel).width, height - 5);
+  ctx.strokeStyle = "#d1ded6";
+  ctx.strokeRect(plotLeft, top, plotRight - plotLeft, bottom - top);
+  const bucket = Math.max(0.0005, Math.min(...session.points.slice(1, 80).map((p, i) => p[0] - session.points[i][0])));
+  let previous = null;
+  for (const [t, min, max, rms] of selected) {
+    const px = x(t);
+    if (previous && t - previous[0] > bucket * 1.5) {
+      ctx.fillStyle = "#e3e9e6";
+      ctx.fillRect(x(previous[0] + bucket), top, Math.max(1, px - x(previous[0] + bucket)), bottom - top);
+    }
+    if (rms === null) {
+      ctx.fillStyle = "#e3e9e6";
+      ctx.fillRect(px, top, Math.max(1, x(t + bucket) - px), bottom - top);
+    }
+    ctx.strokeStyle = raw ? "#46675d" : "#006f60";
+    ctx.beginPath();
+    if (raw) {
+      ctx.moveTo(px, y(min)); ctx.lineTo(px, y(max) - 1);
+    } else if (rms !== null && previous && previous[1] !== null && t - previous[0] <= bucket * 1.5) {
+      ctx.moveTo(x(previous[0]), y(previous[1])); ctx.lineTo(px, y(rms));
+    }
+    ctx.stroke();
+    previous = [t, rms];
+  }
+}
+function draw() {
+  const chosen = selector.value === "" ? null : session.events[Number(selector.value)];
+  const from = chosen?.start_s ?? 0;
+  const to = chosen?.end_s ?? Math.max(0.001, session.points.at(-1)[0]);
+  plot("#raw", from, to, true); plot("#rms", from, to, false);
+}
+selector.addEventListener("change", draw);
+window.addEventListener("resize", draw);
+draw();
+</script></body></html>

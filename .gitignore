@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+
+/run_*/
+/data/*/raw.csv
+/data/*/*.capture.json
+/data/*/events.csv
+/examples/*/session.html

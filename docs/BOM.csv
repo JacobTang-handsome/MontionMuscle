@@ -1,0 +1,9 @@
+item,quantity,phase,planning_price_cny_min,planning_price_cny_max,procurement,reference
+Seeed XIAO nRF52840 Sense,1,bench,0,0,reuse existing board,https://wiki.seeedstudio.com/XIAO_BLE/
+MyoWare 2 RAW sensor board,1,bench,320,550,verify SKU and shipping before ordering,https://www.sparkfun.com/myoware-2-muscle-sensor.html
+RAW adapter and bench fixtures,1,bench,30,130,confirm RAW adapter mode and off-body load,
+Single-cell pack and mounting,1,bench,50,150,match board power and battery protection requirements,
+Pre-gelled Ag/AgCl compatible electrodes,1,reviewed human pilot,30,80,verify exact commercial system and electrode fit,
+Signal source and oscilloscope,1,bench,,,borrow from teaching lab,
+Force gauge and commercial raw sEMG system,1,reviewed human pilot,,,reserve and verify export and approved accessories,https://delsys.com/product/trigno-avanti/
+ADS1292 dual-channel AFE,1,product candidate,,,specification study; samples only after bench results,https://www.ti.com/product/ADS1292

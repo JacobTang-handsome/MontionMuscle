@@ -1,0 +1,155 @@
+{
+  "source": "software_synthetic",
+  "notch_hz": null,
+  "quality": {
+    "recorded_samples": 118000,
+    "missing_samples_within_capture": 0,
+    "timing_irregular_intervals": 0,
+    "rail_samples": 0,
+    "flatline_samples": 0,
+    "possible_motion_samples": 0,
+    "valid_rms_samples": 117700
+  },
+  "events": [
+    {
+      "start_s": 1.0,
+      "end_s": 3.0,
+      "kind": "rest",
+      "label": "静息",
+      "valid_fraction": 1,
+      "median_rms_adc": 3.5122807644833913,
+      "percent_reference": 6.6312337388322815,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 4.0,
+      "end_s": 7.0,
+      "kind": "reference",
+      "label": "同次参考动作",
+      "valid_fraction": 1,
+      "median_rms_adc": 52.965721053016026,
+      "percent_reference": 100.0,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 9.0,
+      "end_s": 13.0,
+      "kind": "hold",
+      "label": "抓握 1",
+      "valid_fraction": 1,
+      "median_rms_adc": 75.2112674959701,
+      "percent_reference": 141.99989351733248,
+      "median_frequency_hz": 119.140625
+    },
+    {
+      "start_s": 13.0,
+      "end_s": 17.0,
+      "kind": "rest",
+      "label": "休息 1",
+      "valid_fraction": 1,
+      "median_rms_adc": 3.5197245404725663,
+      "percent_reference": 6.645287688898824,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 17.0,
+      "end_s": 21.0,
+      "kind": "hold",
+      "label": "抓握 2",
+      "valid_fraction": 1,
+      "median_rms_adc": 75.16672410823234,
+      "percent_reference": 141.91579499690798,
+      "median_frequency_hz": 113.28125
+    },
+    {
+      "start_s": 21.0,
+      "end_s": 25.0,
+      "kind": "rest",
+      "label": "休息 2",
+      "valid_fraction": 1,
+      "median_rms_adc": 3.4892543934423372,
+      "percent_reference": 6.587759637879316,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 25.0,
+      "end_s": 29.0,
+      "kind": "hold",
+      "label": "抓握 3",
+      "valid_fraction": 1,
+      "median_rms_adc": 75.28433106381902,
+      "percent_reference": 142.13783852477567,
+      "median_frequency_hz": 107.421875
+    },
+    {
+      "start_s": 29.0,
+      "end_s": 33.0,
+      "kind": "rest",
+      "label": "休息 3",
+      "valid_fraction": 1,
+      "median_rms_adc": 3.464783282037871,
+      "percent_reference": 6.541557847517637,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 33.0,
+      "end_s": 37.0,
+      "kind": "hold",
+      "label": "抓握 4",
+      "valid_fraction": 1,
+      "median_rms_adc": 75.25632350831926,
+      "percent_reference": 142.0849598799787,
+      "median_frequency_hz": 101.5625
+    },
+    {
+      "start_s": 37.0,
+      "end_s": 41.0,
+      "kind": "rest",
+      "label": "休息 4",
+      "valid_fraction": 1,
+      "median_rms_adc": 3.4417767100389534,
+      "percent_reference": 6.498121127424864,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 41.0,
+      "end_s": 45.0,
+      "kind": "hold",
+      "label": "抓握 5",
+      "valid_fraction": 1,
+      "median_rms_adc": 75.21929245806666,
+      "percent_reference": 142.01504475465543,
+      "median_frequency_hz": 95.703125
+    },
+    {
+      "start_s": 45.0,
+      "end_s": 49.0,
+      "kind": "rest",
+      "label": "休息 5",
+      "valid_fraction": 1,
+      "median_rms_adc": 3.515056686217217,
+      "percent_reference": 6.636474716730131,
+      "median_frequency_hz": null
+    },
+    {
+      "start_s": 49.0,
+      "end_s": 53.0,
+      "kind": "hold",
+      "label": "抓握 6",
+      "valid_fraction": 1,
+      "median_rms_adc": 75.31793466050458,
+      "percent_reference": 142.20128257125984,
+      "median_frequency_hz": 89.84375
+    },
+    {
+      "start_s": 53.0,
+      "end_s": 57.0,
+      "kind": "rest",
+      "label": "休息 6",
+      "valid_fraction": 1,
+      "median_rms_adc": 3.5220324612762828,
+      "percent_reference": 6.649645074690676,
+      "median_frequency_hz": null
+    }
+  ]
+}
